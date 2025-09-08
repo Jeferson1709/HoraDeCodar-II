@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hora de Codar II</title>
+</head>
+
+<body>
+    <script>
+        /*
+        1. Escreva um programa em que o usuário informe dois números.Então escreva em tela o maior deles.
+        */
+        var n1 = parseInt(input("Digite o primeiro número"));
+        var n2 = parseInt(input("Digite o primeiro número"));
+
+        if (n1 > n2) {
+            alert(n1 + "é maior que o " + n2);
+        } else if (
+
+            n2 > n1) {
+            alert(n2 + "é maior que o " + n1);
+        } else {
+            alert("Os números são iguais!!");
+        }
+        /*
+        2. Faça um programa que leia um valor informado pelo usuário e diga se o valor informado é positivo, negativo ou zero. 
+        */
+
+        let numero = parseInt(prompt("Digite um número: "));
+
+        let operacao = numero > 0 ? "Número positivo" : numero < 0 ? "Número  negativo " : "Número é igual a zero";
+        alert(operacao);
+
+
+
+        /* 
+         3. Faça um programa para ler 3 valores(considere que não serão informados valores iguais) e escrever o maior deles. 
+         */
+
+        let numero1 = parseInt(prompt('Digite o primeiro número: '));
+        let numero2 = parseInt(prompt('Digite o segundo número: '));
+        let numero3 = parseInt(prompt('Digite o terceiro número: '));
+        let valoresIguais = numero1 == numero2 || numero2 == numero3 || numero1 == numero3;
+
+        if (valoresIguais) {
+            alert('Digite número diferentes !');
+        } else if (numero1 > numero2 && numero1 > numero3) {
+            alert(`O maior número entre ${numero1}, ${numero2},${numero3} é:  ${numero1}`);
+        } else if (numero2 > numero1 && numero2 > numero3) {
+            alert(`O maior número entre ${numero1}, ${numero2}, ${numero3} é:  ${numero2}`);
+        } else {
+            alert(`O maior número entre ${numero1}, ${numero2},${numero3} é:  ${numero3}`);
+        }
+
+
+        /* 
+        4. Faça um programa que leia 3 valores informados pelo usuário(considere que não serão informados valores iguais) e escrever a soma dos 2 maiores.
+        */
+        let valor1 = parseInt(prompt('Digite o primeiro número: '));
+        let valor2 = parseInt(prompt('Digite o primeiro número: '));
+        let valor3 = parseInt(prompt('Digite o primeiro número: '));
+
+        let operacao1, operacao2, operacao3, maior1, maior2, valoresNaoIguais;
+        valoresNaoIguais = (valor1 == valor2 || valor2 == valor3 || valor1 == valor3)
+        operacao1 = valor1 + valor2;
+        operacao2 = valor2 + valor3;
+        operacao3 = valor3 + valor1;
+
+        maior1 = valor1 > valor3 && valor2 > valor3;
+        maior2 = valor2 > valor1 && valor3 > valor1;
+
+        if (valoresNaoIguais) {
+            alert(`Os valores precisam ser diferentes.`)
+        } else if (maior1) {
+
+            alert(`A soma dos maiores valores é: ${operacao1}`);
+        } else if (maior2) {
+
+            alert(`A soma dos maiores valores é: ${operacao2}`);
+
+        } else {
+
+            alert(`A soma dos maiores valores é: ${operacao3}`);
+
+        }
+        /* 
+        5.  Faça um programa que leia 6 valores informados pelo usuário, calcule, exiba os números informados e escreva a média aritmética desses valores lidos. 
+        */
+        let media2, cont = 0, valores_ = [], soma = 0;
+
+        do {
+            entrada = parseInt(prompt(`Digite o ${cont + 1}º valor:`));
+            valores_[cont] = entrada;
+            soma += valores_[cont];
+
+            cont++;
+
+        }
+        while (cont < 6);
+
+        media2 = soma / cont;
+        alert(`Valores escolhidos: ${valores_}.\nMédia: ${media2}.`)
+
+        /*        
+         6. Faça um programa que receba quatro valores informados pelo usuário, mas informe somente o primeiro, o último e o maior de todos eles(considere que todos os números informados serão diferentes) 
+         */
+
+        let valores1 = [];
+
+        while (valores1.length < 4) {
+            let entrada = parseInt(prompt(`Digite o ${valores1.length + 1}º valor:`));
+
+            if (valores1.includes(entrada)) {
+                alert("Os números precisam ser diferentes!");
+            } else {
+                valores1.push(entrada);
+            }
+        }
+
+        let primeiro = valores1[0];
+        let ultimo = valores1[valores1.length - 1];
+        let maior = Math.max(...valores1);
+
+        alert(`Valores digitados: ${valores1}Primeiro: ${primeiro}Último: ${ultimo}Maior: ${maior}`);
+
+        /*
+         7. Faça um programa que leia 6 números que o usuário vai informar.Todos os números lidos com valor inferior a 72 devem ser somados.Escreva o valor final da soma efetuada e também todos valores que o usuário informou.   
+         */
+
+        let array1 = [], contador1=0, somaDosNumeros = 0;
+
+        while (contador1 < 6) {
+            let numero = parseInt(prompt(`Digite o ${contador1 + 1}º número menor que 72:`));
+            if (numero < 72) {
+                array1.push(numero);
+                contador1++;
+                somaDosNumeros += numero;
+            }else{
+                alert("Digite um número menor que 72!")
+            }
+        }
+        alert(`Valores digitados: [ ${array1.join(' - ')} ].\nA soma dos valores é: ${somaDosNumeros}`);
+
+
+        /*
+          8. Escreva um programa que calcule a média de quatro números informados pelo usuário, mas somente se esses números forem maiores que 0 e menores que 10. No final, se a média for maior que cinco o usuário receberá uma mensagem "Você passou no teste".Em qualquer outra situação, ele receberá uma mensagem de "tente novamente" 
+        */
+        let contador = 0, array = [], media=0, valores;
+        while (contador < 4) {
+            valores = parseInt(prompt(`Digite o ${contador + 1} valor:`));
+            if (valores > 0 && valores <= 10) {
+                array.push(valores);
+                contador++;
+                media += valores;
+
+            } else {
+                alert(`Digite um valor entre 0 e 10.`);
+            }
+        }
+        media = media / contador;
+        media
+        if (media > 5) {
+            alert(`Parabéns sua média foi ${media}\nVocê passou no teste.`);
+        }else{
+            alert(`Tente novamente.`);
+
+        }
+        /*
+         9. Escreva um programa para ler o ano de nascimento de uma pessoa e escrever uma mensagem que diga se ela poderá ou não votar este ano(não é necessário considerar o mês em que ela nasceu).
+       */
+        let nascimento, ligado1 = true;
+        while (ligado) {
+
+            nascimento = parseInt(prompt(`Digite a data de nascimento somente o ano.`));
+            if (nascimento <= 2007 && nascimento >= 1900) {
+                alert(`Pode votar!`);
+                ligado1 = false;
+            } else if (nascimento < 1900 || isNaN(nascimento)) {
+                alert(`Digite um data de nascimento válida.`);
+
+            }
+            else {
+                alert(`Não pode votar!`);
+
+            }
+        }
+        /*
+         10. Tendo como entrada a altura e o gênero designado ao nascer(codificado da seguinte forma: 1: feminino - 2: masculino - ) de uma pessoa, construa um programa que calcule e imprima seu peso ideal, utilizando as seguintes fórmulas.
+             Fórmula para cálculo 
+             
+        */
+        let altura, peso, ligado = true, pesoIdeal, pesoIdealAjustado,escolha;
+
+        solicitarAlturaPeso = () => {
+            altura = parseFloat(prompt(`Digite sua Altura: `));
+            peso = parseFloat(prompt(`Digite seu Peso: `));
+        }
+
+
+        opcao = (escolha) => {
+            switch (escolha) {
+                case  1:
+                solicitarAlturaPeso();
+                    pesoIdeal = 52 + (0.67 * (altura - 152.4))
+                    alert(`Peso Ideal: ${pesoIdeal.toFixed(2)}`);
+                    break;
+                    
+                    case 2:
+                        solicitarAlturaPeso();
+                        pesoIdeal = 52 + (0.75 * (altura - 152.4));
+                   
+                        
+                        alert(`Peso Ideal: ${pesoIdeal.toFixed(2)}`);
+                        break;
+
+                default:
+                    alert(`Digite uma opção entre 1 e 2.`);
+                    break;
+            }
+        }
+        while (ligado) {
+
+            escolha = parseInt(prompt(`Seja bem-vindo\nDigite 1- Feminino.\nDigite 2-Masculino.`));
+            opcao(escolha);
+
+        }
+
+
+
+
+        /*
+
+        11. Uma micro calculadora Escreva um programa para ler 2 valores inteiros informados pelo usuário e uma das seguintes operações a serem executadas(codificada da seguinte forma: 1. Adição, 2. Subtração, 3. Divisão, 4. Multiplicação).
+       O programa deve calcular e escrever o resultado dessa operação sobre os dois valores lidos.
+       
+               Observação: Considere que só serão lidos os valores 1, 2, 3 ou 4 para as operações 
+       */
+
+        let escolha1, soma1, substracao, divisao, multiplicacao;
+        divisao = (numero1, numero2) => {
+            if (numero1 != 0) {
+                alert(`A divisão de ${numero1} / ${numero2} = ${numero1 / numero2}`);
+            } else {
+                alert(`Não é possível dividir zero!`);
+            }
+        }
+        substracao = (numero1, numero2) => {
+            alert(`${numero1} - ${numero2} = ${numero1 - numero2}`)
+        };
+        soma1 = (numero1, numero2) => {
+            alert(`${numero1} + ${numero2} = ${numero1 + numero2}`)
+        };
+
+        multiplicacao = (numero1, numero2) => alert(`${numero1} X ${numero2} = ${numero1 * numero2}`);
+
+        solicitarNumero = () => {
+            numero1 = parseInt(prompt(`Digite o primeiro número: `));
+            numero2 = parseInt(prompt(`Digite o segundo número: `));
+
+        }
+
+        operacao = (escolha1) => {
+            switch (escolha1) {
+                case 1 || "1":
+                    solicitarNumero();
+                    soma1(numero1, numero2);
+                    ligado = true;
+                    break;
+
+                case 2 || "2":
+                    solicitarNumero();
+                    substracao(numero1, numero2);
+                    ligado = true;
+                    break;
+
+                case 3 || "3":
+                    solicitarNumero();
+                    divisao(numero1, numero2);
+                    ligado = true;
+
+                    break;
+
+                case 4 || "4":
+                    solicitarNumero();
+                    multiplicacao(numero1, numero2);
+                    ligado = true;
+
+                    break;
+
+                default:
+                    alert("Digite uma opção válida!");
+                    ligado = true;
+                    break;
+            }
+        }
+
+
+
+        do {
+            escolha1 = parseInt(prompt(`Seja Bem- vindo\nDigite (1) - Soma\nDigite (2) - Subtração\nDigite (3) - Divisão\nDigite (4) - Multiplicação\nDigite a opção: `))
+            operacao(escolha1);
+
+        } while (ligado);
+
+    </script>
+</body>
+
+</html>
